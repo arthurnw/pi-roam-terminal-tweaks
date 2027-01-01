@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "anw.terminal-tweaks",
+	"version": "0.1.0",
+	"title": "Terminal Tweaks",
+	"description": "Global pi.terminals rendering tweaks: locally bundled Symbols Nerd Font Mono fallback and 1.15 line-height for box-drawing continuity."
+}

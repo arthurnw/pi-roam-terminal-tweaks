@@ -1,0 +1,30 @@
+/*
+ * Global rendering tweaks for `pi.terminals` (desktop and mobile, Coding and Desk).
+ *
+ * `pi.terminals` renders libghostty-vt cells into DOM rows inside `[data-terminal-screen]`
+ * (using `font: var(--semantic-typography-code-secondary)`), and measures cell height from
+ * `getComputedStyle(element).lineHeight` on both the live screen and the `cellsFor` probe
+ * inside `[data-terminals-pane]`.
+ *
+ * Re-declaring `--semantic-typography-code-secondary` on `[data-terminals-pane]` and
+ * `[data-terminal]` ensures CSS custom property substitution picks up the tighter 1.15
+ * line-height and the `"Symbols Nerd Font Mono"` fallback on every terminal surface while
+ * leaving code blocks and diffs elsewhere in Pi Roam unchanged.
+ */
+
+@font-face {
+	font-family: "Symbols Nerd Font Mono";
+	src: url("./fonts/SymbolsNerdFontMono-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root:root:root:root [data-terminals-pane],
+:root:root:root:root [data-terminal] {
+	--semantic-typography-code-secondary-line-height: 1.15;
+	--semantic-typography-code-secondary-font-family: var(--semantic-font-family-code), "Symbols Nerd Font Mono";
+	--semantic-typography-code-secondary:
+		var(--semantic-typography-code-secondary-font-weight) var(--semantic-typography-code-secondary-font-size) /
+		var(--semantic-typography-code-secondary-line-height) var(--semantic-typography-code-secondary-font-family);
+}
